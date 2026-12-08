@@ -280,6 +280,15 @@
   .post-body strong {
     font-weight: 700;
   }
+  .post-body blockquote {
+    border-left: 3px solid var(--rule);
+    color: var(--muted);
+    margin: 0 0 24px;
+    padding-left: 20px;
+  }
+  .post-body blockquote > :last-child {
+    margin-bottom: 0;
+  }
   .post-body a {
     color: var(--note);
     text-decoration-style: dotted;
