@@ -1,6 +1,28 @@
 import type { Project } from "./projects.types";
 
+// Newest first, by when each project was started.
 export const PROJECTS: Project[] = [
+  {
+    description:
+      "Draw one card from the Rider-Waite-Smith Major Arcana to reveal three keywords and a question.",
+    href: "https://atopos.julianelda.io/",
+    linkLabel: "atopos.julianelda.io ↗",
+    name: "atopos",
+    notes: ["journaling", "self-reflection"],
+    wide: true,
+  },
+  {
+    description:
+      "Key/value secrets in a single age-encrypted file, built for an agent to call rather than a human.",
+    href: "https://github.com/JulianElda/kleidos",
+    linkLabel: "on GitHub ↗",
+    name: "kleidos",
+    notes: [
+      "secrets don’t leak into the transcript",
+      "commands are separate verbs so they can be gated individually",
+    ],
+    wide: true,
+  },
   {
     description:
       "A PostToolUse hook for Claude Code (or GitHub Copilot) that lints and formats a single edited file without touching git.",
@@ -15,23 +37,11 @@ export const PROJECTS: Project[] = [
     wide: true,
   },
   {
-    description:
-      "Draw one card from the Rider-Waite-Smith Major Arcana to reveal three keywords and a question.",
-    href: "https://atopos.julianelda.io/",
-    linkLabel: "atopos.julianelda.io ↗",
-    name: "atopos",
-    notes: ["journaling", "self-reflection"],
-    wide: true,
-  },
-  {
-    description: "Tools and converters.",
-    href: "https://meter.julianelda.io/",
-    linkLabel: "meter.julianelda.io ↗",
-    name: "meter",
-    notes: [
-      "units: time, weight, volume",
-      "generators: passwords, GUIDs, lorem ipsum",
-    ],
+    description: "My homepage you’re looking at now.",
+    href: "https://github.com/JulianElda/julianelda.io",
+    linkLabel: "on GitHub ↗",
+    name: "julianelda.io",
+    notes: [],
   },
   {
     description: "Shows the weather at your current location.",
@@ -48,10 +58,13 @@ export const PROJECTS: Project[] = [
     notes: ["compare a rotation against the standard one", "for patch 6.x"],
   },
   {
-    description: "My homepage you’re looking at now.",
-    href: "https://github.com/JulianElda/julianelda.io",
-    linkLabel: "on GitHub ↗",
-    name: "julianelda.io",
-    notes: [],
+    description: "Tools and converters.",
+    href: "https://meter.julianelda.io/",
+    linkLabel: "meter.julianelda.io ↗",
+    name: "meter",
+    notes: [
+      "units: time, weight, volume",
+      "generators: passwords, GUIDs, lorem ipsum",
+    ],
   },
 ];
