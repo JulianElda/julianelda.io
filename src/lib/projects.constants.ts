@@ -15,6 +15,15 @@ export const PROJECTS: Project[] = [
     wide: true,
   },
   {
+    description:
+      "Draw one card from the Rider-Waite-Smith Major Arcana to reveal three keywords and a question.",
+    href: "https://atopos.julianelda.io/",
+    linkLabel: "atopos.julianelda.io ↗",
+    name: "atopos",
+    notes: ["journaling", "self-reflection"],
+    wide: true,
+  },
+  {
     description: "Tools and converters.",
     href: "https://meter.julianelda.io/",
     linkLabel: "meter.julianelda.io ↗",
@@ -39,7 +48,7 @@ export const PROJECTS: Project[] = [
     notes: ["compare a rotation against the standard one", "for patch 6.x"],
   },
   {
-    description: "My homepage, the notebook you’re reading now.",
+    description: "My homepage you’re looking at now.",
     href: "https://github.com/JulianElda/julianelda.io",
     linkLabel: "on GitHub ↗",
     name: "julianelda.io",
