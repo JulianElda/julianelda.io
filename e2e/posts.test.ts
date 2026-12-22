@@ -57,7 +57,8 @@ test("links to other sites open in a new tab; links within the site do not", asy
     "target",
     "_blank",
   );
+  // Any recent post will do: the homepage lists only the latest three.
   await expect(
-    page.getByRole("link", { name: "Fail early, fail fast" }),
+    page.locator('main a[href*="/posts/"]').first(),
   ).not.toHaveAttribute("target");
 });
