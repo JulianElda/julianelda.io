@@ -3,10 +3,14 @@ import { expect, test } from "@playwright/test";
 test("/posts groups posts by year with a count", async ({ page }) => {
   await page.goto("/posts");
 
-  await expect(
-    page.getByRole("heading", { level: 2, name: "2026" }),
-  ).toBeVisible();
-  await expect(page.getByText("3 posts")).toBeVisible();
+  const year = page.locator("section").filter({
+    has: page.getByRole("heading", { level: 2, name: "2026" }),
+  });
+  await expect(year).toBeVisible();
+  // Compared with the listed posts, so publishing one does not break the test.
+  const posts = await year.getByRole("link").count();
+  expect(posts).toBeGreaterThan(1);
+  await expect(year.getByText(`${posts} posts`, { exact: true })).toBeVisible();
 });
 
 test("the Writing nav link is current on a post page", async ({ page }) => {
