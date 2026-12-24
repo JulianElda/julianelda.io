@@ -46,5 +46,7 @@
 
   <a
     class="mt-6 inline-flex min-h-11 items-center self-start text-[18px] italic decoration-dotted decoration-2 underline-offset-5 hover:underline focus-visible:underline"
-    href={resolve("/posts")}>← All writing</a>
+    href={resolve("/posts")}>
+    ← All writing
+  </a>
 </article>

@@ -48,11 +48,14 @@
     class="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-5 gap-y-2.5 text-[19px] leading-[1.4]">
     <dt>Working</dt>
     <dd class="text-note">
-      on the front end at <a
+      on the front end at
+      <a
         class={linkClass}
         href="https://www.snke.com/"
         rel="noopener noreferrer"
-        target="_blank">Snke OS</a>
+        target="_blank">
+        Snke OS
+      </a>
     </dd>
     <dt>Building</dt>
     <dd class="text-note">typos, a lint hook for coding agents</dd>

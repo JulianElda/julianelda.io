@@ -161,13 +161,11 @@
     aria-hidden="true"
     class="theme-corner-shadow pointer-events-none absolute inset-0 blur-[2.5px]">
     <span
-      class="absolute inset-0 bg-black [clip-path:polygon(0_0,100%_100%,0_100%)]"
-    ></span>
+      class="absolute inset-0 bg-black [clip-path:polygon(0_0,100%_100%,0_100%)]"></span>
   </span>
   <span
     aria-hidden="true"
-    class="theme-corner-flap pointer-events-none absolute inset-0 [clip-path:polygon(0_0,100%_100%,0_100%)]"
-  ></span>
+    class="theme-corner-flap pointer-events-none absolute inset-0 [clip-path:polygon(0_0,100%_100%,0_100%)]"></span>
   <svg
     aria-hidden="true"
     class="pointer-events-none absolute inset-0 block size-full"

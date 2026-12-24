@@ -85,12 +85,14 @@
         class="flex min-h-16 flex-col items-center justify-center gap-1.5 px-2 pt-3 pb-4 text-center text-print-caption">
         <span class="text-[18px] leading-[1.25] italic">{photo.caption}</span>
         {#if gear}
-          <span class="font-mono text-[12.5px] leading-[1.4] text-print-meta"
-            >{gear}</span>
+          <span class="font-mono text-[12.5px] leading-[1.4] text-print-meta">
+            {gear}
+          </span>
         {/if}
         {#if exposure}
-          <span class="font-mono text-[12.5px] leading-[1.4] text-print-meta"
-            >{exposure}</span>
+          <span class="font-mono text-[12.5px] leading-[1.4] text-print-meta">
+            {exposure}
+          </span>
         {/if}
       </figcaption>
     </figure>

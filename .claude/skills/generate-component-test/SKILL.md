@@ -82,6 +82,7 @@ Use this shape for generated tests:
 
 ```ts
 import type { SomeType } from "path/to/types";
+
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-svelte";
 
