@@ -1,0 +1,62 @@
+---
+import type { PostEntry } from "$lib/server/posts.server";
+
+import { formatDate } from "$lib/date.utils";
+import { getReadingMinutes } from "$lib/posts.utils";
+import { getPosts } from "$lib/server/posts.server";
+import { render } from "astro:content";
+
+import Layout from "../../layouts/layout.astro";
+
+interface Props {
+  post: PostEntry;
+}
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { data: metadata } = post;
+const { Content } = await render(post);
+
+const readingMinutes = getReadingMinutes(post.body ?? "");
+const updated =
+  metadata.updated && metadata.updated !== metadata.date
+    ? metadata.updated
+    : undefined;
+---
+
+<Layout
+  description={metadata.description}
+  ogTitle={metadata.title}
+  title={`${metadata.title} - Julius Polar`}>
+  {/* 72px below: the layout's 56px plus 16px under the back link. */}
+  <article class="flex flex-col pb-4">
+    <p class="mb-3 text-[17px] leading-normal text-muted italic">
+      <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
+      {` · ${readingMinutes} min read`}
+      {updated && (
+        <>
+          {" · Updated "}
+          <time datetime={updated}>{formatDate(updated)}</time>
+        </>
+      )}
+    </p>
+    <h1 class="chalk mb-4 text-[clamp(36px,7vw,48px)] leading-[1.1]">
+      {metadata.title}
+    </h1>
+    <p class="mb-12 text-muted italic">{metadata.description}</p>
+
+    <div class="post-body">
+      <Content />
+    </div>
+
+    <a
+      class="mt-6 inline-flex min-h-11 items-center self-start text-[18px] italic decoration-dotted decoration-2 underline-offset-5 hover:underline focus-visible:underline"
+      href="/posts">
+      ← All writing
+    </a>
+  </article>
+</Layout>

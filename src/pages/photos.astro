@@ -1,0 +1,21 @@
+---
+import PhotoWall from "$lib/components/photo-wall/photo-wall.svelte";
+import { getGalleryPhotos } from "$lib/server/photos.server";
+
+import Layout from "../layouts/layout.astro";
+
+const photos = await getGalleryPhotos();
+---
+
+<Layout
+  description="Julius Polar - Photos"
+  title="Julius Polar - Photos">
+  <main class="flex flex-col">
+    <h1 class="sr-only">Photos</h1>
+    <p class="mb-14 text-muted italic">Photos I'm proud of.</p>
+    <PhotoWall
+      client:load
+      photos={photos}
+    />
+  </main>
+</Layout>

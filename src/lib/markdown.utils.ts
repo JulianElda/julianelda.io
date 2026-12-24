@@ -8,7 +8,7 @@ export interface HastNode {
 
 const EXTERNAL_HREF = /^https?:\/\//;
 
-// A rehype plugin for mdsvex: links to other sites in post bodies open in a
+// A rehype plugin: links to other sites in post bodies open in a
 // new tab, like the external links in the site's own components.
 export function rehypeExternalLinks() {
   return (tree: HastNode) => {

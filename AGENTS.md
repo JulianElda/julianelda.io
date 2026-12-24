@@ -16,6 +16,15 @@
 - A type file should be named `{domain|feature}.types.ts` and placed where it is relevant.
 - Prefer `Record` over index signature, e.g. `type RecordType = Record<string, number>;`
 
+# Astro
+
+- Use `.astro` for anything without client-side state. Use a Svelte component only for an interactive part, and render it as an island (`client:load`).
+- Name the props interface `Props` and destructure it from `Astro.props`.
+- Use `class:list` for conditional classes.
+- Props passed to an island must be serializable: no functions.
+- Import from `$lib/server/` only in `.astro` files and other build-time code, never in a Svelte component.
+- Pages stay static. Do not set `prerender = false` without asking.
+
 # Svelte
 
 - Declare component props using the `$props()` rune with an interface immediately above the component script.

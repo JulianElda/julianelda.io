@@ -1,0 +1,20 @@
+---
+import PhotoFigure from "$lib/components/photo/photo-figure.svelte";
+import { getPhoto } from "$lib/server/photos.server";
+
+interface Props {
+  /** A slug from content/photos/photos.json. */
+  slug: string;
+}
+
+const { slug } = Astro.props;
+
+// Posts borrow from /photos, never the other way round: a post's own images
+// stay in its folder and never show up on the photos page.
+const photo = await getPhoto(slug);
+---
+
+<PhotoFigure
+  client:load
+  photo={photo}
+/>

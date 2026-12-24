@@ -11,7 +11,7 @@ const photos: Photo[] = entries;
 const imagePaths = Object.keys(
   import.meta.glob(["/content/photos/*", "!/content/photos/photos.json"]),
 );
-const postSources = import.meta.glob<string>("/content/posts/*/index.svx", {
+const postSources = import.meta.glob<string>("/content/posts/*/index.mdx", {
   eager: true,
   import: "default",
   query: "?raw",

@@ -22,7 +22,7 @@
   let settleFrame: number | undefined;
 
   // The component renders on the server without knowing the theme, so the
-  // pressed state is read from <html> (set by app.html's bootstrap) on mount.
+  // pressed state is read from <html> (set by layout.astro's bootstrap) on mount.
   onMount(() => {
     theme =
       document.documentElement.dataset.theme === "dark" ? "dark" : "light";

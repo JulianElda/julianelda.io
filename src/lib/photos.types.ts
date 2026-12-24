@@ -1,5 +1,3 @@
-import type { Picture } from "@sveltejs/enhanced-img";
-
 /** One entry of content/photos/photos.json, written by scripts/add-photo.sh. */
 export interface Photo {
   alt: string;
@@ -13,6 +11,16 @@ export interface Photo {
   meta?: PhotoMeta;
   /** Also the filename: content/photos/<slug>.jpg. */
   slug: string;
+}
+
+/** What a <picture> needs; plain strings, so an island can take it as a prop. */
+export interface PhotoImage {
+  height: number;
+  /** The full-size JPEG, for browsers that read no srcset. */
+  src: string;
+  /** One srcset attribute per format. */
+  srcset: Record<"avif" | "jpeg" | "webp", string>;
+  width: number;
 }
 
 /** Only interchangeable lenses are named; fixed-lens cameras have none. */
@@ -32,5 +40,5 @@ export interface PhotoMeta {
 }
 
 export interface PhotoWithImage extends Photo {
-  image: Picture;
+  image: PhotoImage;
 }

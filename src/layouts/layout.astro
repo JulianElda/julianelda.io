@@ -1,0 +1,200 @@
+---
+import SiteHeader from "$lib/components/site-header/site-header.astro";
+import ThemeCorner from "$lib/components/theme-corner/theme-corner.svelte";
+import { SITE_URL } from "$lib/site.constants";
+
+import "../styles/layout.css";
+
+interface Props {
+  description: string;
+  /** Defaults to the title; posts leave the site name out of it. */
+  ogTitle?: string;
+  title: string;
+}
+
+const { description, title, ogTitle = title } = Astro.props;
+
+const canonicalUrl = `${SITE_URL}${Astro.url.pathname}`;
+---
+
+<!doctype html>
+<html
+  data-theme="light"
+  lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        const match = document.cookie.match(/(?:^|; )theme=(dark|light)/);
+        const theme = match
+          ? match[1]
+          : matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        document.documentElement.dataset.theme = theme;
+        if (!match) {
+          document.cookie =
+            "theme=" + theme + "; path=/; max-age=31536000; samesite=lax";
+        }
+      })();
+    </script>
+    <meta
+      content="width=device-width, initial-scale=1"
+      name="viewport"
+    />
+    <meta
+      content="scale"
+      name="text-scale"
+    />
+    <meta
+      content="#f6f6f2"
+      media="(prefers-color-scheme: light)"
+      name="theme-color"
+    />
+    <meta
+      content="#1f2224"
+      media="(prefers-color-scheme: dark)"
+      name="theme-color"
+    />
+    <link
+      href="/favicon.ico"
+      rel="icon"
+      sizes="any"
+    />
+    <link
+      href="/favicon.svg"
+      rel="icon"
+      type="image/svg+xml"
+    />
+    <link
+      href="/apple-touch-icon.png"
+      rel="apple-touch-icon"
+    />
+    <link
+      href={canonicalUrl}
+      rel="canonical"
+    />
+    <title>{title}</title>
+    <meta
+      content={description}
+      name="description"
+    />
+    <meta
+      content="website"
+      property="og:type"
+    />
+    <meta
+      content={canonicalUrl}
+      property="og:url"
+    />
+    <meta
+      content={ogTitle}
+      property="og:title"
+    />
+    <meta
+      content={description}
+      property="og:description"
+    />
+  </head>
+  <body class="min-h-screen bg-paper font-body text-text">
+    {/* Chalk filters: #chalk wears the edges of headings (.chalk) at a wear of
+         40, a touch lighter than the design's 50; #smear grains the
+         blackboard's nav highlighter at the design's 50. */}
+    <svg
+      aria-hidden="true"
+      class="absolute size-0 overflow-hidden">
+      <filter
+        id="chalk"
+        color-interpolation-filters="sRGB"
+        height="120%"
+        width="108%"
+        x="-4%"
+        y="-10%">
+        <feTurbulence
+          baseFrequency="1.15"
+          numOctaves="2"
+          result="noise"
+          seed="7"
+          type="fractalNoise"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          result="rough"
+          scale="0.88"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+        <feColorMatrix
+          in="noise"
+          result="mask"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  4 0 0 0 -0.36"
+        />
+        <feComposite
+          in="rough"
+          in2="mask"
+          operator="in"
+        />
+      </filter>
+      <filter
+        id="smear"
+        color-interpolation-filters="sRGB"
+        height="140%"
+        width="104%"
+        x="-2%"
+        y="-20%">
+        <feTurbulence
+          baseFrequency="0.85"
+          numOctaves="2"
+          result="grain"
+          seed="3"
+          type="fractalNoise"
+        />
+        <feTurbulence
+          baseFrequency="0.015 0.45"
+          numOctaves="2"
+          result="streak"
+          seed="11"
+          type="fractalNoise"
+        />
+        <feColorMatrix
+          in="grain"
+          result="g"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -2"
+        />
+        <feColorMatrix
+          in="streak"
+          result="s"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3 0 0 0 -0.8"
+        />
+        <feComposite
+          in="g"
+          in2="s"
+          operator="in"
+          result="m"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="grain"
+          result="rough"
+          scale="3"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+        <feComposite
+          in="rough"
+          in2="m"
+          operator="in"
+        />
+      </filter>
+    </svg>
+    <ThemeCorner client:load />
+    <SiteHeader />
+    <div class="mx-auto max-w-[720px] px-5 pt-[calc((clamp(56px,10vh,112px)-16px)/2)] pb-14">
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import js from "@eslint/js";
+import astro from "eslint-plugin-astro";
 import oxlint from "eslint-plugin-oxlint";
 import svelte from "eslint-plugin-svelte";
 import { defineConfig, includeIgnoreFile } from "eslint/config";
@@ -14,6 +15,7 @@ export default defineConfig(
   js.configs.recommended,
   ts.configs.recommended,
   ...svelte.configs.recommended,
+  ...astro.configs.recommended,
   {
     languageOptions: {
       globals: {
@@ -34,6 +36,10 @@ export default defineConfig(
         projectService: false,
       },
     },
+  },
+  {
+    files: ["**/*.astro"],
+    languageOptions: { parserOptions: { parser: ts.parser } },
   },
   ...oxlint.buildFromOxlintConfig(oxlintConfig),
 );

@@ -31,12 +31,25 @@
   type="button">
   <figure
     class="bg-print px-[6%] pt-[6%] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_6px_14px_rgba(0,0,0,0.08)] transition-transform duration-200 ease-out group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none">
-    <enhanced:img
-      alt={photo.alt}
-      class="block h-auto w-full bg-[#ddd]"
-      loading="lazy"
-      {sizes}
-      src={photo.image} />
+    <picture>
+      <source
+        {sizes}
+        srcset={photo.image.srcset.avif}
+        type="image/avif" />
+      <source
+        {sizes}
+        srcset={photo.image.srcset.webp}
+        type="image/webp" />
+      <img
+        alt={photo.alt}
+        class="block h-auto w-full bg-[#ddd]"
+        height={photo.image.height}
+        loading="lazy"
+        {sizes}
+        src={photo.image.src}
+        srcset={photo.image.srcset.jpeg}
+        width={photo.image.width} />
+    </picture>
     <figcaption
       class={[
         "flex min-h-[3.2em] items-center justify-center px-[2%] pt-[6%] pb-[9%] text-center text-[15px] leading-[1.25] text-print-caption italic",

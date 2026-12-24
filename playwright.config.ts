@@ -8,7 +8,9 @@ export default defineConfig({
     trace: "on-first-retry",
   },
   webServer: {
-    command: "bun run dev",
+    // Astro moves its dev server to the background when an agent runs it;
+    // --ignore-lock keeps it in the foreground, where Playwright can stop it.
+    command: "bun run dev --ignore-lock",
     port: 5173,
     reuseExistingServer: true,
   },

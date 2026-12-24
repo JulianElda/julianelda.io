@@ -1,0 +1,42 @@
+---
+import LeaderRow from "$lib/components/leader-row/leader-row.astro";
+import SectionHeading from "$lib/components/section-heading/section-heading.astro";
+import { formatShortDate } from "$lib/date.utils";
+import { groupPostsByYear } from "$lib/posts.utils";
+import { getPosts } from "$lib/server/posts.server";
+
+import Layout from "../../layouts/layout.astro";
+
+const posts = await getPosts();
+const years = groupPostsByYear(posts.map((post) => post.data));
+---
+
+<Layout
+  description="Julius Polar - Writing"
+  title="Julius Polar - Writing">
+  <main class="flex flex-col">
+    <h1 class="sr-only">Writing</h1>
+    <p class="mb-16 text-muted italic">
+      Thoughts on development, written down as they come.
+    </p>
+
+    {years.map((group) => (
+      <section class="mb-14 flex flex-col">
+        <SectionHeading
+          class="mb-2"
+          title={group.year}
+          trailing={`${group.posts.length} ${group.posts.length === 1 ? "post" : "posts"}`}
+        />
+        {group.posts.map((post) => (
+          <LeaderRow
+            date={formatShortDate(post.date)}
+            datetime={post.date}
+            description={post.description}
+            slug={post.slug}
+            title={post.title}
+          />
+        ))}
+      </section>
+    ))}
+  </main>
+</Layout>

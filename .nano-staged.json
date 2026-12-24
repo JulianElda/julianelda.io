@@ -1,5 +1,5 @@
 {
   "**/*.{js,jsx,ts,tsx}": ["oxlint --fix", "oxfmt"],
-  "**/*.{css,html,json,yaml,yml,md}": "oxfmt",
-  "**/*.{svelte}": ["oxlint --fix", "oxfmt"]
+  "**/*.{css,html,json,yaml,yml,md,mdx}": "oxfmt",
+  "**/*.{astro,svelte}": ["oxlint --fix", "oxfmt"]
 }

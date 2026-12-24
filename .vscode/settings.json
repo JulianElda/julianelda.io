@@ -9,11 +9,11 @@
   "editor.formatOnSave": true,
   "editor.formatOnSaveMode": "file",
   "eslint.enable": true,
-  "eslint.validate": ["svelte"],
+  "eslint.validate": ["astro", "svelte"],
   "eslint.runtime": "node",
   "files.associations": {
     "*.css": "tailwindcss",
-    "*.svx": "markdown"
+    "*.mdx": "markdown"
   },
   "js/ts.preferences.preferTypeOnlyAutoImports": true,
   "js/ts.updateImportsOnFileMove.enabled": "always",

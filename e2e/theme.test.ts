@@ -1,27 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("SSR theme resolution", () => {
-  test.use({ javaScriptEnabled: false });
-
-  test("resolves dark from the theme cookie", async ({ context, page }) => {
-    await context.addCookies([
-      { name: "theme", url: "http://localhost:5173", value: "dark" },
-    ]);
-    await page.goto("/");
-
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  });
-
-  test("resolves light from the theme cookie", async ({ context, page }) => {
-    await context.addCookies([
-      { name: "theme", url: "http://localhost:5173", value: "light" },
-    ]);
-    await page.goto("/");
-
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  });
-});
-
 test("resolves the OS preference and persists it when no cookie is set", async ({
   context,
   page,

@@ -4,7 +4,7 @@ import { defineConfig } from "oxfmt";
 export default defineConfig({
   ...lexis,
   sortTailwindcss: {
-    stylesheet: "./src/routes/layout.css",
+    stylesheet: "./src/styles/layout.css",
   },
   svelte: true,
 });

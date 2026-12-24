@@ -23,7 +23,7 @@
     if (!photo) {
       return;
     }
-    const { h, w } = photo.image.img;
+    const { height: h, width: w } = photo.image;
     const strip = 64 + (gear ? 24 : 0) + (exposure ? 24 : 0);
     return `min(${w}px, calc(100vw - 80px), calc((100vh - ${64 + strip}px) * ${w / h}))`;
   });
@@ -75,12 +75,25 @@
     </button>
     <figure
       class="animate-print-in bg-print px-4 pt-4 shadow-[0_12px_40px_rgba(0,0,0,0.45)] motion-reduce:animate-none">
-      <enhanced:img
-        alt={photo.alt}
-        class="block h-auto bg-[#ddd]"
-        sizes={width}
-        src={photo.image}
-        style="width: {width}" />
+      <picture>
+        <source
+          sizes={width}
+          srcset={photo.image.srcset.avif}
+          type="image/avif" />
+        <source
+          sizes={width}
+          srcset={photo.image.srcset.webp}
+          type="image/webp" />
+        <img
+          style:width
+          alt={photo.alt}
+          class="block h-auto bg-[#ddd]"
+          height={photo.image.height}
+          sizes={width}
+          src={photo.image.src}
+          srcset={photo.image.srcset.jpeg}
+          width={photo.image.width} />
+      </picture>
       <figcaption
         class="flex min-h-16 flex-col items-center justify-center gap-1.5 px-2 pt-3 pb-4 text-center text-print-caption">
         <span class="text-[18px] leading-[1.25] italic">{photo.caption}</span>

@@ -1,14 +1,18 @@
 import type { PostFrontmatter } from "$lib/posts.types";
+import type { CollectionEntry } from "astro:content";
 
-const modules = import.meta.glob<{ metadata: PostFrontmatter }>(
-  "/content/posts/*/index.svx",
-  { eager: true },
-);
+import { getCollection } from "astro:content";
 
-export function getPosts(): PostFrontmatter[] {
-  const posts = Object.values(modules).map((mod) => mod.metadata);
+/** The collection has no schema, so its `data` is `any` until typed here. */
+export type PostEntry = Omit<CollectionEntry<"posts">, "data"> & {
+  data: PostFrontmatter;
+};
+
+/** Every post, newest first. Drafts are only included in dev. */
+export async function getPosts(): Promise<PostEntry[]> {
+  const posts: PostEntry[] = await getCollection("posts");
   const visible = import.meta.env.DEV
     ? posts
-    : posts.filter((post) => !post.draft);
-  return visible.toSorted((a, b) => (a.date < b.date ? 1 : -1));
+    : posts.filter((post) => !post.data.draft);
+  return visible.toSorted((a, b) => (a.data.date < b.data.date ? 1 : -1));
 }

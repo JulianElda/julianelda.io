@@ -3,7 +3,7 @@ import type { PostFrontmatter, PostYearGroup } from "./posts.types";
 const WORDS_PER_MINUTE = 200;
 const FRONTMATTER_PATTERN = /^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/;
 
-/** Reading time in whole minutes for a post's raw `.svx` source, frontmatter excluded. */
+/** Reading time in whole minutes for a post's raw `.mdx` source, frontmatter excluded. */
 export function getReadingMinutes(source: string): number {
   const body = source.replace(FRONTMATTER_PATTERN, "");
   const words = body.split(/\s+/).filter(Boolean).length;
