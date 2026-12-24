@@ -20,7 +20,9 @@ const photos: Photo[] = entries;
 
 /** The photos /photos shows, in display order: every one not marked hidden. */
 export function getGalleryPhotos(): Promise<PhotoWithImage[]> {
-  return Promise.all(photos.filter((photo) => !photo.hidden).map(loadPhoto));
+  return Promise.all(
+    photos.filter((photo) => !photo.hidden).map((photo) => loadPhoto(photo)),
+  );
 }
 
 /** One photo by its slug, hidden or not. */
