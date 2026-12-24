@@ -57,35 +57,40 @@ testing.
 **CLAUDE.md** covers general architecture — project shape, content, API
 structure. I prefer to ask the agent (I use Claude) to scan the repo and have it write the file.
 
-**Claude Code hooks** in **.claude/settings.json** auto-lint and
+**Claude Code hooks** in **~/.claude/settings.json** auto-lint and
 auto-format after every tool use, so the produced code always meets the repo's lint
 and formatting standards. It's also cheaper to run a script than to burn
 AI tokens getting an agent to match the style by hand.
 
+The hooks run [**typos**](https://github.com/JulianElda/typos), a small Go tool of mine. It
+runs the commands from the repo's `.nano-staged.json` on just the files the agent
+changed, without staging or stashing anything in git. They are set up once for every
+repo; one without that config is left alone.
+
 ```json
 {
   "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "typos" }] }],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "typos" }]
+      }
+    ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cd $(git rev-parse --show-toplevel) && ./node_modules/.bin/nano-staged --unstaged --quiet --bail"
-          }
-        ]
+        "hooks": [{ "type": "command", "command": "typos" }]
       }
     ],
-    "Stop": [
+    "PostToolUseFailure": [
       {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cd $(git rev-parse --show-toplevel) && ./node_modules/.bin/nano-staged --unstaged --quiet --bail"
-          }
-        ]
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "typos" }]
       }
-    ]
+    ],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "typos" }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "typos" }] }]
   }
 }
 ```
