@@ -26,7 +26,7 @@ export const PROJECTS: Project[] = [
   {
     description:
       "A PostToolUse hook for Claude Code (or GitHub Copilot) that lints and formats a single edited file without touching git.",
-    href: "https://github.com/JulianElda/arche/tree/master/packages/typos",
+    href: "https://github.com/JulianElda/typos",
     linkLabel: "on GitHub ↗",
     name: "typos",
     notes: [
