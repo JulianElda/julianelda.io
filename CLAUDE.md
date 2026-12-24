@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # julianelda.io
 
 ## Project overview
@@ -35,7 +37,7 @@ repo. Publishing a post is a git push, not an API call.
 - **shiki** — code syntax highlighting, wired into mdsvex's `highlight` option (not
   mdsvex's default Prism highlighter)
 - **@sveltejs/enhanced-img** — image optimization via `<enhanced:img>`
-- **@sveltejs/adapter-vercel** (or `adapter-auto`) — deployment target
+- **@sveltejs/adapter-vercel** — deployment target
 
 See [AGENTS.md](AGENTS.md) for coding conventions (naming, TypeScript, Svelte, styling,
 testing). This file covers project shape and content/routing architecture; it doesn't
@@ -48,7 +50,7 @@ Plain git + MDX. Deliberately no CMS — see Non-goals below.
 - Posts live at `content/posts/<slug>/index.svx`.
 - Any images used by a post are co-located in that same `<slug>/` folder, not in a shared
   `static/` assets bucket.
-- Publishing flow: write the file, commit, push to `main`, Vercel rebuilds and deploys.
+- Publishing flow: write the file, commit, push to `master`, Vercel rebuilds and deploys.
   There is no admin UI, no database, no auth.
 
 ### Frontmatter schema
