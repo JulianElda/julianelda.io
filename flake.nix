@@ -18,6 +18,7 @@
             exiftool # scripts/add-photo.sh reads originals; scripts/check-photo-metadata.sh guards commits
             vips # scripts/add-photo.sh: vipsthumbnail rotates, resizes, converts to sRGB and drops metadata
             jq # scripts/add-photo.sh builds the photos.json entry
+            google-lighthouse # audits the deployed site; its wrapper brings its own Chromium
           ];
 
           # Playwright cannot use its own downloaded browsers here: the Chrome it

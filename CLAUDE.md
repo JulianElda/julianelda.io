@@ -239,7 +239,7 @@ bun run test      # test:unit (vitest, --run) then test:e2e (playwright)
 - Invoke the `playwright-cli` skill via `bunx playwright-cli ...`, not `npx` — this repo
   uses Bun as its package manager/runtime.
 - `flake.nix` (loaded by direnv via `.envrc`) provides bun, node, exiftool, vips and jq (for the
-  photo scripts) and the Playwright browsers. The agent's shell does not load direnv, so run those
+  photo scripts), Lighthouse (`lighthouse <url>`, with its own Chromium) and the Playwright browsers. The agent's shell does not load direnv, so run those
   tools via `nix develop -c …`. The browsers come from the flake because on NixOS the ones
   Playwright downloads itself cannot run. They only work with the npm Playwright of the same version, so `playwright` and
   `@playwright/test` are pinned exactly to the flake's `playwright-driver`, and
